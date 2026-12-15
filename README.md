@@ -512,6 +512,8 @@ PromptEd Gateway is licensed under the GNU Affero General Public License, versio
 
 ## Support
 
+For a security problem, do not open an issue. Follow [SECURITY.md](SECURITY.md).
+
 For bugs, questions or documentation gaps, open an issue in this repository. Include:
 - The exact command or code that failed
 - Environment info (OS, Go version, gateway version)
