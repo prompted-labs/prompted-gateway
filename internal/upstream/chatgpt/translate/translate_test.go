@@ -444,12 +444,14 @@ func TestThinkingEffortAndInclude(t *testing.T) {
 		{"budget wins over effort", &upstream.ThinkingConfig{Type: upstream.ThinkingEnabled, BudgetTokens: ip(100)}, "high", "low"},
 		{"enabled no budget, no effort", &upstream.ThinkingConfig{Type: upstream.ThinkingEnabled}, "", "medium"},
 		{"enabled no budget, low", &upstream.ThinkingConfig{Type: upstream.ThinkingEnabled}, "low", "low"},
-		{"enabled no budget, max", &upstream.ThinkingConfig{Type: upstream.ThinkingEnabled}, "max", "high"},
+		{"enabled no budget, xhigh", &upstream.ThinkingConfig{Type: upstream.ThinkingEnabled}, "xhigh", "xhigh"},
+		{"enabled no budget, max", &upstream.ThinkingConfig{Type: upstream.ThinkingEnabled}, "max", "max"},
 		{"adaptive no effort", &upstream.ThinkingConfig{Type: upstream.ThinkingAdaptive}, "", "medium"},
 		{"adaptive low", &upstream.ThinkingConfig{Type: upstream.ThinkingAdaptive}, "low", "low"},
 		{"adaptive medium", &upstream.ThinkingConfig{Type: upstream.ThinkingAdaptive}, "medium", "medium"},
 		{"adaptive high", &upstream.ThinkingConfig{Type: upstream.ThinkingAdaptive}, "high", "high"},
-		{"adaptive max", &upstream.ThinkingConfig{Type: upstream.ThinkingAdaptive}, "max", "high"},
+		{"adaptive xhigh", &upstream.ThinkingConfig{Type: upstream.ThinkingAdaptive}, "xhigh", "xhigh"},
+		{"adaptive max", &upstream.ThinkingConfig{Type: upstream.ThinkingAdaptive}, "max", "max"},
 		{"adaptive unknown effort", &upstream.ThinkingConfig{Type: upstream.ThinkingAdaptive}, "bogus", "medium"},
 	}
 	for _, c := range cases {

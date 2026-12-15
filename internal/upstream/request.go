@@ -24,7 +24,7 @@ type Request struct {
 	ToolChoice *ToolChoice
 	// Thinking is nil when the client sent no thinking config.
 	Thinking *ThinkingConfig
-	// OutputEffort is output_config.effort as sent (low, medium, high, max) or "".
+	// OutputEffort is output_config.effort as sent (low, medium, high, xhigh, max) or "".
 	OutputEffort string
 
 	MaxTokens     int

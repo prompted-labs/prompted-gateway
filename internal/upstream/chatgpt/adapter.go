@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"sync/atomic"
 
+	"github.com/prompted-labs/prompted-gateway/internal/observability"
 	"github.com/prompted-labs/prompted-gateway/internal/stream"
 	"github.com/prompted-labs/prompted-gateway/internal/upstream"
 	"github.com/prompted-labs/prompted-gateway/internal/upstream/chatgpt/apierr"
@@ -25,8 +26,9 @@ type Config struct {
 	// Version is the gateway version for User-Agent: prompted-gateway/<version>.
 	// Empty means "dev".
 	Version string
-	// Logger receives the store's account-changed WARN (a boolean, never an id).
-	// cmd passes the redacting logger. Nil logs nothing.
+	// Logger receives the store's account-changed WARN (a boolean, never an id)
+	// and the unknown-effort WARN (the client's effort word, bounded). cmd passes
+	// the redacting logger. Nil logs nothing.
 	Logger *slog.Logger
 }
 
@@ -34,6 +36,7 @@ type Config struct {
 type Adapter struct {
 	store *codexstore.Store
 	tr    *transport.Transport
+	log   *slog.Logger
 	// replay turns on replay of sealed reasoning items. It is false in every
 	// production adapter: the live tracer did not observe the service accepting a
 	// replayed reasoning item, so until that is observed a history's thinking
@@ -73,7 +76,7 @@ func New(ctx context.Context, cfg Config) (*Adapter, error) {
 	if err != nil {
 		return nil, &StartupError{Kind: StartupStore, Reason: ReasonInternal}
 	}
-	return &Adapter{store: st, tr: tr}, nil
+	return &Adapter{store: st, tr: tr, log: cfg.Logger}, nil
 }
 
 // requireAbsoluteHome refuses a set but relative home directory. An unset HOME is
@@ -131,6 +134,8 @@ func (a *Adapter) Open(ctx context.Context, req *upstream.Request) (stream.Sourc
 		return nil, upstream.MarkNotSent(err)
 	}
 
+	a.warnUnknownEffort(ctx, res.UnknownEffort)
+
 	rctx, sink := upstream.WithAttempts(ctx)
 	rctx = withAttemptTrace(rctx)
 	st, err := a.tr.Open(rctx, res.Body)
@@ -154,6 +159,23 @@ func (a *Adapter) Open(ctx context.Context, req *upstream.Request) (stream.Sourc
 		}
 	}
 	return stream.Prefixed(buffered, dec), nil
+}
+
+// warnUnknownEffort writes one warn_unknown_effort record when the client's
+// effort word was not one the translator knows and the request carries medium
+// instead. The word is client text: it is already limited to 1-16 lowercase
+// letters when parsed, and it is bounded again here. The request id is stamped
+// by the redacting handler from ctx.
+func (a *Adapter) warnUnknownEffort(ctx context.Context, word string) {
+	if word == "" || a.log == nil {
+		return
+	}
+	a.log.LogAttrs(ctx, slog.LevelWarn, observability.EventWarnUnknownEffort,
+		slog.String("event", observability.EventWarnUnknownEffort),
+		slog.Int("log_schema", observability.LogSchema),
+		slog.String("requested_effort", observability.SanitizeClientWord(word)),
+		slog.String("effort_sent", "medium"),
+	)
 }
 
 // withAttemptTrace makes the HTTP client note one attempt each time it starts a

@@ -92,3 +92,15 @@ func TestSanitizeUpstreamErrorCode(t *testing.T) {
 		}
 	}
 }
+
+func TestSanitizeClientWord(t *testing.T) {
+	if got := SanitizeClientWord("xhigh"); got != "xhigh" {
+		t.Errorf("plain word: %q", got)
+	}
+	if got := SanitizeClientWord("a\nb"); got != `a\nb` {
+		t.Errorf("control byte: %q", got)
+	}
+	if got := SanitizeClientWord(strings.Repeat("a", 100)); len(got) != 32 {
+		t.Errorf("long word: %d bytes", len(got))
+	}
+}

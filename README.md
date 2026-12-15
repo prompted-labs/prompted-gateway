@@ -240,6 +240,8 @@ The full table, with one row for each item, is in [docs/capabilities.md](docs/ca
 
 **Reasoning.** The gateway keeps reasoning items from the service as opaque values tied to the model that produced them. In the live Claude Code session, each value was 7,347 to 8,381 characters. Claude Code keeps these values in the session history and sends them back in later requests. The gateway drops them on the next request. The live session showed the service returning encrypted reasoning items while replay was off. The gateway has not shown that the service accepts reasoning items sent back. Reasoning is not carried across turns on this route.
 
+**Reasoning effort.** A `thinking.budget_tokens` value picks the effort: below 8,192 is `low`, below 24,576 is `medium`, and anything higher is `high`. With no budget, the gateway sends `output_config.effort` as given when it is `low`, `medium`, `high`, `xhigh` or `max`. An absent effort is sent as `medium`. A word the gateway does not know is also sent as `medium`, and the gateway logs a `warn_unknown_effort` warning that carries the word and the request id. The list of levels comes from OpenAI's published model list. In the live runs, only `low` was seen accepted by name.
+
 **Limits seen in the live runs.**
 
 - Stop sequences and `max_tokens` are enforced only on non-streamed replies. Claude Code streams, so they are not enforced there.

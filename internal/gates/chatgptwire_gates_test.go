@@ -119,7 +119,7 @@ func TestChatGPTReplayOffGate(t *testing.T) {
 func TestChatGPTReplayOffGateOnRealSource(t *testing.T) {
 	files := tportRealSources(t, cwireRootDir)
 	cwireWant(t, cwireRun(t, credCopyOf(files), RunChatGPTReplayOffGate), "")
-	mut := tportMutate(t, files, regexp.MustCompile(`return &Adapter\{store: st, tr: tr\}, nil`), "return &Adapter{store: st, tr: tr, replay: true}, nil")
+	mut := tportMutate(t, files, regexp.MustCompile(`return &Adapter\{store: st, tr: tr, log: cfg\.Logger\}, nil`), "return &Adapter{store: st, tr: tr, log: cfg.Logger, replay: true}, nil")
 	cwireWant(t, cwireRun(t, mut, RunChatGPTReplayOffGate), "composite literal")
 	mut = tportMutate(t, files, regexp.MustCompile(`res, err := translate\.Build\(`), "a.replay = true\n\tres, err := translate.Build(")
 	cwireWant(t, cwireRun(t, mut, RunChatGPTReplayOffGate), "assigned")

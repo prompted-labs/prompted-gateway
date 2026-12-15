@@ -50,6 +50,10 @@ type Result struct {
 	// DroppedReasoning counts thinking and redacted-thinking blocks of the
 	// history that did not become an input item.
 	DroppedReasoning int
+	// UnknownEffort is the client's output_config.effort when the request
+	// asked for reasoning, no token budget decided the level, and the word is
+	// not one the mapping knows. The body then carries "medium". Empty otherwise.
+	UnknownEffort string
 }
 
 // errInternal is the closed table's fixed internal-error row (the Ollama
@@ -145,7 +149,9 @@ func Build(req *upstream.Request, opt Options) (Result, error) {
 		w.field("parallel_tool_calls", parallel)
 	}
 	if req.Thinking.Enabled() {
-		w.field("reasoning", reasoningCfg{Effort: effort(req), Summary: "auto"})
+		level, unknown := effort(req)
+		res.UnknownEffort = unknown
+		w.field("reasoning", reasoningCfg{Effort: level, Summary: "auto"})
 		w.field("include", []string{reasoningInclude})
 	}
 	w.field("store", false)
@@ -235,26 +241,28 @@ func toolChoice(tc *upstream.ToolChoice) any {
 	return nil
 }
 
-// effort maps the thinking config to a reasoning effort.
-func effort(req *upstream.Request) string {
+// effort maps the thinking config to a reasoning effort. A token budget picks a
+// band and wins over output_config.effort. Otherwise low, medium, high, xhigh
+// and max are sent as they are, and an absent effort is medium. A word the
+// mapping does not know is also medium; it is returned as the second value so
+// the caller can say so.
+func effort(req *upstream.Request) (level, unknown string) {
 	th := req.Thinking
 	if th.Type == upstream.ThinkingEnabled && th.BudgetTokens != nil {
 		switch b := *th.BudgetTokens; {
 		case b < 8192:
-			return "low"
+			return "low", ""
 		case b < 24576:
-			return "medium"
+			return "medium", ""
 		default:
-			return "high"
+			return "high", ""
 		}
 	}
 	switch req.OutputEffort {
-	case "low":
-		return "low"
-	case "medium":
-		return "medium"
-	case "high", "max":
-		return "high"
+	case "low", "medium", "high", "xhigh", "max":
+		return req.OutputEffort, ""
+	case "":
+		return "medium", ""
 	}
-	return "medium"
+	return "medium", req.OutputEffort
 }

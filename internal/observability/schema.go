@@ -25,6 +25,7 @@ const (
 	EventWarnTruncation      = "warn_truncation_suspected"
 	EventWarnAccountChanged  = "warn_account_changed"
 	EventWarnOllamaUnreached = "warn_ollama_unreachable"
+	EventWarnUnknownEffort   = "warn_unknown_effort"
 )
 
 // ErrorClass is the closed `error_class` enum. Every

@@ -18,6 +18,7 @@ const (
 	InvalidSentinel = "<invalid>"
 
 	maxRequestedModelBytes = 128
+	maxClientWordBytes     = 32
 	maxPathBytes           = 256
 	maxMethodBytes         = 16
 )
@@ -54,6 +55,11 @@ func upstreamIDByte(c byte) bool {
 // at most 128 printable ASCII bytes pass unchanged; anything else is escaped to
 // printable ASCII and truncated to 128 bytes.
 func SanitizeRequestedModel(s string) string { return printable(s, maxRequestedModelBytes) }
+
+// SanitizeClientWord bounds a short client-chosen word (the requested reasoning
+// effort) before it is logged: at most 32 printable ASCII bytes pass unchanged;
+// anything else is escaped to printable ASCII and truncated to 32 bytes.
+func SanitizeClientWord(s string) string { return printable(s, maxClientWordBytes) }
 
 // printable returns s when it is at most max printable ASCII bytes (0x20-0x7e),
 // otherwise its ASCII-escaped form cut to max bytes.
