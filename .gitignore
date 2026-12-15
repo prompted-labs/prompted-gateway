@@ -1,0 +1,22 @@
+# Secrets: never commit real environment files (BYO credential; no baked secrets).
+.env
+.env.*
+!.env.example
+
+# Go build artifacts.
+/bin/
+/gateway
+
+# Go workspace / vendor — modules only, no vendoring or workspace file.
+/vendor/
+go.work
+go.work.sum
+
+# Test and coverage output.
+/test-output/
+*.out
+*.test
+coverage.txt
+
+# OS cruft.
+.DS_Store

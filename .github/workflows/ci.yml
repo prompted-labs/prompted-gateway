@@ -1,0 +1,127 @@
+# CI for this repository. The workflow lives at the repository root
+# `.github/workflows/`, runs standalone from the repository root, and starts on
+# every push, every pull request and on manual dispatch (`workflow_dispatch`).
+#
+# Jobs:
+#   secret-scan   the standing credential-leak gate (`make secret-scan`): fails
+#                 the build on any real leaked-credential shape in production
+#                 source or build/release config (the secret-scan block in the
+#                 Makefile and internal/gates/secretscan.go give the exact
+#                 scope). Both gates are Go programs, so this job sets up Go. It
+#                 then runs the content gate (`make content-scan`): the stricter
+#                 second layer over docs/, testdata/, .env.example and
+#                 aliases.example.json. It runs after the push, so it detects and
+#                 does not prevent; a local run before each commit is the earlier
+#                 layer. It runs first, so a leak blocks the pipeline before the
+#                 longer jobs.
+#   check         `go mod verify`, build, `make check` (lint, vet, test, a short
+#                 fuzz run of the seal decoder, the content gate, fmt) and the
+#                 build-context check (`make docker-context-check`: plants
+#                 credential-shaped files in a copy of the tree and asserts the
+#                 .dockerignore keeps them out of a Docker build context; the
+#                 GitHub-hosted Linux runner provides Docker) on a Linux runner
+#                 (`ubuntu-latest`). CI does not test on macOS; local runs cover
+#                 the Mac. When it fails, the `go test -json` output is uploaded
+#                 as a workflow artifact kept for 7 days.
+#   supply-chain  the release gate: go.sum integrity plus a full-tree
+#                 govulncheck scan (`make supply-chain`). It blocks release on
+#                 ANY finding; a finding is never allowlisted. It does not
+#                 re-derive the Dockerfile base-image digest pins, which need a
+#                 live registry query (`docker buildx imagetools inspect`).
+#
+# One Go toolchain. The `go-version` below, the `toolchain` line in go.mod and
+# the Dockerfile builder image all name the same patch release (go1.26.12),
+# because govulncheck judges standard-library findings against the toolchain that
+# runs it. Move all three together, in one commit. The govulncheck version itself
+# is pinned once, in the Makefile (GOVULNCHECK_VERSION).
+
+# Supply chain of the workflow itself. Every `uses:` names a 40-character commit
+# id with the release tag in the trailing comment, so a moved tag cannot change
+# what a job runs. A gate in internal/gates pins the pins, the `permissions:`
+# block and the secret-scan and check steps.
+
+name: prompted-gateway-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Least privilege: no job writes to the repository or uses a secret, so
+# the default token is read-only at the workflow level.
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: "1.26.12"
+          cache-dependency-path: go.sum
+
+      - name: Secret scan
+        run: make secret-scan
+
+      - name: Content scan
+        run: make content-scan
+
+  check:
+    needs: secret-scan
+    runs-on: ubuntu-latest # Linux runner; macOS is covered by local runs, not CI.
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: "1.26.12"
+          cache-dependency-path: go.sum
+
+      - name: Verify modules
+        run: go mod verify
+
+      - name: Build
+        run: make build
+
+      - name: Check (lint + vet + test + seal fuzz + content scan + fmt)
+        run: make check
+
+      - name: Build-context check (credential plants)
+        run: make docker-context-check
+
+      # Failure diagnostics only. The tests are offline (no `live`
+      # build tag, no GATEWAY_LIVE_TESTS), so this re-run of the same suite
+      # needs no network. `|| true` keeps the step from masking the original
+      # failure; the job is already red.
+      - name: Capture go test JSON (on failure)
+        if: failure()
+        run: go test -json -count=1 ./... > "$RUNNER_TEMP/go-test.json" || true
+
+      - name: Upload go test JSON (on failure)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: go-test-json
+          path: ${{ runner.temp }}/go-test.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  supply-chain:
+    needs: secret-scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: "1.26.12"
+          cache-dependency-path: go.sum
+
+      - name: Supply-chain release gate (go.sum integrity + govulncheck)
+        run: make supply-chain

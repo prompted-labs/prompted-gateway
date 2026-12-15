@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "native": ["ollama"],
+  "aliases": [
+    { "name": "claude-pgw-chatgpt", "upstream": "chatgpt", "model": "<chatgpt-model>" },
+    { "name": "claude-pgw-local",   "upstream": "ollama",  "model": "<ollama-model>" },
+    { "name": "claude-pgw-haiku",   "upstream": "ollama",  "model": "<ollama-model>" }
+  ]
+}

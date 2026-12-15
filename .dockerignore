@@ -1,0 +1,50 @@
+# PromptEd Gateway build-context exclusions.
+#
+# Purpose: keep the `docker build` context minimal AND make it impossible for a
+# credential-shaped file to be swept into the context (and thus into a layer).
+# The Dockerfile's final image copies ONLY the built binary, but excluding
+# secret-shaped paths here is defence in depth (zero secret baked into a layer)
+# and gives a smaller, faster context. `make secret-scan` and `make
+# docker-context-check` independently verify the context is clean.
+
+# --- Credential-shaped: NEVER into the build context ---
+# Every line matches at any depth: Docker matches .dockerignore patterns from the
+# context root, so a bare name excludes only a root file. `!.env.example` re-includes
+# the root template only. Patterns are case-sensitive: keep credential files
+# lower-case-named or out of the tree. Lint: `make check`; build-context
+# check: `make docker-context-check`.
+**/.env
+**/.env.*
+!.env.example
+**/credentials*
+**/*credential*.json
+**/*.db
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/secrets/
+**/auth.json
+**/.codex/
+
+# --- VCS / tooling / editor cruft ---
+.git/
+.gitignore
+.github/
+.vscode/
+.idea/
+.DS_Store
+
+# --- Build outputs / local binaries (rebuilt inside the builder stage) ---
+bin/
+/gateway
+*.out
+*.test
+coverage.txt
+vendor/
+
+# --- Docker/meta files themselves ---
+Dockerfile
+.dockerignore
+Makefile
+README.md

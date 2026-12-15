@@ -1,0 +1,36 @@
+event: response.created
+data: {"response":{"created_at":1700000000,"error":null,"id":"synth-resp-1","incomplete_details":null,"model":"synth-model","object":"response","output":[],"prompt_cache_key":"synth-cache-key","safety_identifier":"synth-safety","service_tier":"synth-tier","status":"in_progress","store":false,"user":null},"sequence_number":0,"type":"response.created"}
+
+event: response.in_progress
+data: {"response":{"created_at":1700000000,"error":null,"id":"synth-resp-1","incomplete_details":null,"model":"synth-model","object":"response","output":[],"prompt_cache_key":"synth-cache-key","safety_identifier":"synth-safety","service_tier":"synth-tier","status":"in_progress","store":false,"user":null},"sequence_number":1,"type":"response.in_progress"}
+
+event: response.output_item.added
+data: {"item":{"encrypted_content":"U1lOVEhFVElD-synthetic-1","id":"synth-item-1","status":"in_progress","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":2,"type":"response.output_item.added"}
+
+event: response.output_item.done
+data: {"item":{"encrypted_content":"U1lOVEhFVElD-synthetic-1","id":"synth-item-1","status":"completed","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":3,"type":"response.output_item.done"}
+
+event: response.output_item.added
+data: {"item":{"content":[],"id":"synth-item-2","role":"assistant","status":"in_progress","type":"message"},"output_index":1,"sequence_number":4,"type":"response.output_item.added"}
+
+event: response.content_part.added
+data: {"content_index":0,"item_id":"synth-item-2","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"","type":"output_text"},"sequence_number":5,"type":"response.content_part.added"}
+
+event: response.output_text.delta
+data: {"content_index":0,"delta":"synth-word-1","item_id":"synth-item-2","logprobs":[],"obfuscation":"synth-obf","output_index":1,"sequence_number":6,"type":"response.output_text.delta"}
+
+event: response.metadata
+data: {"metadata":{},"sequence_number":7,"type":"response.metadata"}
+
+event: response.output_text.done
+data: {"content_index":0,"item_id":"synth-item-2","logprobs":[],"output_index":1,"sequence_number":8,"text":"synth-word-1","type":"response.output_text.done"}
+
+event: response.content_part.done
+data: {"content_index":0,"item_id":"synth-item-2","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"synth-word-1","type":"output_text"},"sequence_number":9,"type":"response.content_part.done"}
+
+event: response.output_item.done
+data: {"item":{"content":[{"annotations":[],"logprobs":[],"text":"synth-word-1","type":"output_text"}],"id":"synth-item-2","role":"assistant","status":"completed","type":"message"},"output_index":1,"sequence_number":10,"type":"response.output_item.done"}
+
+event: response.completed
+data: {"response":{"completed_at":1700000000,"created_at":1700000000,"error":null,"id":"synth-resp-1","incomplete_details":null,"model":"synth-model","object":"response","output":[{"encrypted_content":"U1lOVEhFVElD-synthetic-1","id":"synth-item-1","status":"completed","summary":[],"type":"reasoning"},{"content":[{"annotations":[],"logprobs":[],"text":"synth-word-1","type":"output_text"}],"id":"synth-item-2","role":"assistant","status":"completed","type":"message"}],"prompt_cache_key":"synth-cache-key","safety_identifier":"synth-safety","service_tier":"synth-tier","status":"completed","store":false,"usage":{"input_tokens":28,"input_tokens_details":{"cached_tokens":0},"output_tokens":35,"output_tokens_details":{"reasoning_tokens":28},"total_tokens":63},"user":null},"sequence_number":11,"type":"response.completed"}
+

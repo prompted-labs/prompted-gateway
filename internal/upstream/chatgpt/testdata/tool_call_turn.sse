@@ -1,0 +1,36 @@
+event: response.created
+data: {"response":{"created_at":1700000000,"error":null,"id":"synth-resp-1","incomplete_details":null,"model":"synth-model","object":"response","output":[],"prompt_cache_key":"synth-cache-key","safety_identifier":"synth-safety","service_tier":"synth-tier","status":"in_progress","store":false,"user":null},"sequence_number":0,"type":"response.created"}
+
+event: response.in_progress
+data: {"response":{"created_at":1700000000,"error":null,"id":"synth-resp-1","incomplete_details":null,"model":"synth-model","object":"response","output":[],"prompt_cache_key":"synth-cache-key","safety_identifier":"synth-safety","service_tier":"synth-tier","status":"in_progress","store":false,"user":null},"sequence_number":1,"type":"response.in_progress"}
+
+event: response.output_item.added
+data: {"item":{"arguments":"","call_id":"synth-call-1","id":"synth-item-1","name":"synth_tool-1","status":"in_progress","type":"function_call"},"output_index":0,"sequence_number":2,"type":"response.output_item.added"}
+
+event: response.function_call_arguments.delta
+data: {"delta":"{\"synt","item_id":"synth-item-1","obfuscation":"synth-obf","output_index":0,"sequence_number":3,"type":"response.function_call_arguments.delta"}
+
+event: response.function_call_arguments.delta
+data: {"delta":"h_key\"","item_id":"synth-item-1","obfuscation":"synth-obf","output_index":0,"sequence_number":4,"type":"response.function_call_arguments.delta"}
+
+event: response.function_call_arguments.delta
+data: {"delta":":\"synt","item_id":"synth-item-1","obfuscation":"synth-obf","output_index":0,"sequence_number":5,"type":"response.function_call_arguments.delta"}
+
+event: response.function_call_arguments.delta
+data: {"delta":"h-valu","item_id":"synth-item-1","obfuscation":"synth-obf","output_index":0,"sequence_number":6,"type":"response.function_call_arguments.delta"}
+
+event: response.function_call_arguments.delta
+data: {"delta":"e-1\"}","item_id":"synth-item-1","obfuscation":"synth-obf","output_index":0,"sequence_number":7,"type":"response.function_call_arguments.delta"}
+
+event: response.function_call_arguments.done
+data: {"arguments":"{\"synth_key\":\"synth-value-1\"}","item_id":"synth-item-1","output_index":0,"sequence_number":8,"type":"response.function_call_arguments.done"}
+
+event: response.output_item.done
+data: {"item":{"arguments":"{\"synth_key\":\"synth-value-1\"}","call_id":"synth-call-1","id":"synth-item-1","name":"synth_tool-1","status":"completed","type":"function_call"},"output_index":0,"sequence_number":9,"type":"response.output_item.done"}
+
+event: response.metadata
+data: {"metadata":{},"sequence_number":10,"type":"response.metadata"}
+
+event: response.completed
+data: {"response":{"completed_at":1700000000,"created_at":1700000000,"error":null,"id":"synth-resp-1","incomplete_details":null,"model":"synth-model","object":"response","output":[{"arguments":"{\"synth_key\":\"synth-value-1\"}","call_id":"synth-call-1","id":"synth-item-1","name":"synth_tool-1","status":"completed","type":"function_call"}],"prompt_cache_key":"synth-cache-key","safety_identifier":"synth-safety","service_tier":"synth-tier","status":"completed","store":false,"usage":{"input_tokens":75,"input_tokens_details":{"cached_tokens":0},"output_tokens":18,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":93},"user":null},"sequence_number":11,"type":"response.completed"}
+

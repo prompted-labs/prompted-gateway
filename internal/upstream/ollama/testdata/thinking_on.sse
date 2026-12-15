@@ -1,0 +1,81 @@
+event: message_start
+data: {"message":{"content":[],"id":"msg_hknqtwz258behknqtwz258be","model":"qwen3:4b","role":"assistant","type":"message","usage":{"input_tokens":12,"output_tokens":0}},"type":"message_start"}
+
+event: content_block_start
+data: {"content_block":{"thinking":"","type":"thinking"},"index":0,"type":"content_block_start"}
+
+event: content_block_delta
+data: {"delta":{"thinking":"cedar","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":"d","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":" emb","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":" fjor","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":" grove","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":"h","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":" alpha bravo cedar delta ember fjord grove haze alpha bravo cedar delta ember fjord grove haze alpha bravo","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":" bravo cedar delta ember fjord grove haze alpha bravo cedar delta ember fjord grove haze alpha bravo cedar","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":" cedar delta ember fjord grove haze alpha bravo cedar delta ember fjord grove haze alpha bravo cedar del","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":"delta ember fjord grove haze alpha bravo cedar delta ember fjord grove haze alpha bra","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":" ember fjord grove haze alpha bravo cedar delta ember fjord grove haze alpha bravo cedar delta ember fjord grove haze alpha bravo cedar de","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":" fjord grove haze alpha bravo cedar delta ember fjord grove haze alpha bravo cedar delta ember fjord grove haze alpha bravo c","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":"grove haze alpha bravo cedar delta ember fjord grove haze alpha bravo cedar delta ember fjord grove haze alpha bravo ce","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":" haze alpha bravo cedar delta ember fjord grove haze alpha bravo cedar delta ember fjord grove haze alpha bravo cedar ","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":" alpha bravo cedar delta ember fjord grove haze alpha bravo cedar delta ember fjord grove haze alpha bravo cedar delta ember fjord grove ","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":" b","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":"c","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"thinking":"d","type":"thinking_delta"},"index":0,"type":"content_block_delta"}
+
+event: content_block_stop
+data: {"index":0,"type":"content_block_stop"}
+
+event: content_block_start
+data: {"content_block":{"text":"","type":"text"},"index":1,"type":"content_block_start"}
+
+event: content_block_delta
+data: {"delta":{"text":"e","type":"text_delta"},"index":1,"type":"content_block_delta"}
+
+event: content_block_delta
+data: {"delta":{"text":"f","type":"text_delta"},"index":1,"type":"content_block_delta"}
+
+event: content_block_stop
+data: {"index":1,"type":"content_block_stop"}
+
+event: message_delta
+data: {"delta":{"stop_reason":"end_turn"},"type":"message_delta","usage":{"cache_read_input_tokens":1,"input_tokens":25,"output_tokens":303}}
+
+event: message_stop
+data: {"type":"message_stop"}
+
